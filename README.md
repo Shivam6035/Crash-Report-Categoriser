@@ -4,7 +4,7 @@ An incremental, app-agnostic crash-triage system that ingests weekly mobile cras
 
 The application provides both a **Typer + Rich command-line interface (CLI)** and a self-contained **FastAPI web dashboard with a REST API**. All state is stored locally in **SQLite using WAL mode**, so issue identities, aliases, reports, batch history, and cumulative statistics survive CLI runs and application restarts. There is no external database server, Node.js runtime, or frontend build step.
 
-> **Repository:** [github.com/Shivam6035/inito_task](https://github.com/Shivam6035/inito_task)  
+> **Repository:** [github.com/Shivam6035/inito_task](https://github.com/Shivam6035/Crash-Report-Categoriser)  
 > **Video demo:** [Watch the video demo](https://youtu.be/REPLACE_WITH_VIDEO_ID)
 
 Replace the video URL placeholder with the published YouTube, Google Drive, or other shareable demo link before submitting this README. No video URL was present in the supplied README material or the repository page when this document was prepared.
