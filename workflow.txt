@@ -1,0 +1,37 @@
+activate env  : -    .\.venv\Scripts\Activate.ps1
+re sync env :-       uv sync --extra dev
+to run benchmark : - uv run python scripts/run_benchmark.py
+
+# CLI workflow
+
+uv run crash-categoriser reset
+uv run crash-categoriser ingest crash-report-categoriser/data/reports-week1.txt --top 10
+uv run crash-categoriser ingest crash-report-categoriser/data/reports-week2.txt --top 10
+uv run crash-categoriser ingest crash-report-categoriser/data/reports-week3.txt --top 10
+uv run crash-categoriser ingest crash-report-categoriser/data/reports-week4.txt --top 10
+uv run crash-categoriser show ISS-0005 --reports-limit 10
+uv run crash-categoriser batches
+
+
+run in web 
+uv run crash-categoriser reset
+uv run crash-categoriser serve --port 8000
+
+
+
+full test :-  uv run pytest -v
+
+to run :- 
+  -- uv sync --extra dev --frozen (Install or update all dependencies)
+  -- uv run pytest -v  (Run all tests)
+  -- uv run python scripts/run_benchmark.py  (Run the original benchmark)
+
+Run the dashboard :-   
+  -- uv run crash-categoriser reset (reset the database)
+  -- uv run crash-categoriser serve (serve the web interface on port 8000)
+
+  -- uv run python scripts/stress_test.py --copies 20 --limit-mib 128 (20× original dataset under a 128 MiB limit on Linux)
+
+  -- uv run python scripts/stress_test.py --reports 1000000 --issues 40 (1M reports and 40 concurrent ingestions)
+
+  -- uv run python scripts/stress_test.py --reports 4000 --issues 4000 (4,000 distinct issues)
