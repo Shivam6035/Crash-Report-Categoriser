@@ -1,4 +1,6 @@
 inito_task/
+├── .streamlit/                          # [NEW FOLDER] Streamlit runtime & UI theme config
+│   └── config.toml                      # [NEW] Upload limit (200 MB), dark theme, headless mode
 ├── crash-report-categoriser/
 │   ├── data/
 │   │   ├── labelled-sample.txt
